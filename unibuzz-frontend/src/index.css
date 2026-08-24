@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Extra small breakpoint for fine control below sm (390px target devices) */
+  --breakpoint-xs: 22.5rem;
+
+  /* Backgrounds */
+  --color-bg-950: #070B10;
+  --color-bg-900: #0B1118;
+  --color-bg-850: #0F151D;
+
+  /* Card surfaces */
+  --color-card-900: #0D141C;
+  --color-card-800: #111923;
+  --color-card-750: #141c27;
+
+  /* Brand orange */
+  --color-brand-600: #FF7200;
+  --color-brand-500: #FF7A00;
+  --color-brand-400: #FF8A00;
+  --color-brand-300: #ffab5c;
+
+  /* Text */
+  --color-ink-0: #F8FAFC;
+  --color-ink-100: #E7EBF0;
+  --color-muted-400: #9CA3AF;
+  --color-muted-300: #A7B0BC;
+
+  /* Borders */
+  --color-line-800: #1C2530;
+  --color-line-700: #232E3B;
+
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-soft: 0 8px 30px -12px rgb(0 0 0 / 0.5);
+  --shadow-glow: 0 0 0 1px rgb(255 122 0 / 0.15), 0 8px 24px -8px rgb(255 122 0 / 0.25);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line-800);
+  }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    background-color: var(--color-bg-950);
+    color: var(--color-ink-0);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    width: 100%;
+  }
+  ::selection {
+    background: rgb(255 122 0 / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-line-700);
+    border-radius: 999px;
+  }
+  .glass {
+    background: rgba(13, 20, 28, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .text-gradient-brand {
+    background: linear-gradient(90deg, #FF7A00, #FFB073);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
