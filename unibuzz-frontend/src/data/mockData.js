@@ -1,0 +1,418 @@
+// Central mock data store for UniBuzz frontend (no backend wired up yet)
+
+export const currentUser = {
+  name: "Aditya Rana",
+  username: "aditya_r",
+  avatar: "https://i.pravatar.cc/150?img=12",
+  campus: "LPU, Punjab",
+};
+
+export const companyFilters = [
+  { id: "all", name: "All", color: "#FF7A00" },
+  { id: "tcs", name: "TCS", color: "#1B6FC9" },
+  { id: "infosys", name: "Infosys", color: "#0B6B41" },
+  { id: "wipro", name: "Wipro", color: "#5B4FE5" },
+  { id: "accenture", name: "Accenture", color: "#A100FF" },
+  { id: "amazon", name: "Amazon", color: "#FF9900" },
+  { id: "microsoft", name: "Microsoft", color: "#00A4EF" },
+  { id: "google", name: "Google", color: "#4285F4" },
+];
+
+export const feedTabs = ["For you", "Following", "Campus", "Saved"];
+
+export const posts = [
+  {
+    id: "p1",
+    author: "Rahul Verma",
+    username: "rahul_24",
+    avatar: "https://i.pravatar.cc/150?img=33",
+    time: "2h ago",
+    company: "TCS",
+    title: "TCS Ninja Interview Experience 2024",
+    badge: "Full Time",
+    postType: "Interview Experience",
+    content:
+      "Had my interview last week for the Ninja role. The process was smooth and recruiters were very friendly. OA had 2 coding questions and 1 aptitude.",
+    tags: ["#TCS", "#Ninja", "#InterviewExperience", "#2024"],
+    upvotes: 124,
+    comments: 23,
+    saved: false,
+  },
+  {
+    id: "p2",
+    author: "Ananya Singh",
+    username: "ananya_s",
+    avatar: "https://i.pravatar.cc/150?img=45",
+    time: "5h ago",
+    company: "Amazon",
+    title: "Amazon SDE Intern OA Questions",
+    badge: "Internship",
+    postType: "OA Experience",
+    content:
+      "Got the OA today. 2 coding questions: 1) Array + Hashing 2) DP (Coin Change variant). Time limit was 90 mins.",
+    tags: ["#Amazon", "#OA", "#Internship", "#SDE"],
+    upvotes: 98,
+    comments: 41,
+    saved: true,
+  },
+  {
+    id: "p3",
+    author: "Karan Mehta",
+    username: "karan_m_11",
+    avatar: "https://i.pravatar.cc/150?img=51",
+    time: "1d ago",
+    company: "Microsoft",
+    title: "Microsoft Interview Rounds Breakdown",
+    badge: "Full Time",
+    postType: "Interview Experience",
+    content:
+      "Sharing my recent experience for the SDE role. Round 1 was DSA focused (trees + graphs), Round 2 was a design discussion, and the final round was mostly behavioral with a bit of system design. Prep resources helped a lot — happy to share if anyone needs.",
+    tags: ["#Microsoft", "#SDE", "#InterviewExperience"],
+    upvotes: 210,
+    comments: 57,
+    saved: false,
+  },
+  {
+    id: "p4",
+    author: "Priya Nair",
+    username: "priya_nair",
+    avatar: "https://i.pravatar.cc/150?img=25",
+    time: "1d ago",
+    company: "Infosys",
+    title: "Infosys System Engineer — HR Questions",
+    badge: "Full Time",
+    postType: "HR Questions",
+    content:
+      "HR round was mostly about relocation flexibility, why Infosys, and a couple of situational questions. Kept it honest and confident — went well!",
+    tags: ["#Infosys", "#HR", "#SystemEngineer"],
+    upvotes: 76,
+    comments: 14,
+    saved: false,
+  },
+  {
+    id: "p5",
+    author: "Devansh Gupta",
+    username: "devansh_g",
+    avatar: "https://i.pravatar.cc/150?img=14",
+    time: "2d ago",
+    company: "Wipro",
+    title: "Wipro Elite — Technical Interview Notes",
+    badge: "Full Time",
+    postType: "Technical Interview",
+    content:
+      "Technical round covered OOPs concepts, a SQL query problem, and a basic DSA question on linked lists. Interviewer was patient and gave hints when I was stuck.",
+    tags: ["#Wipro", "#Elite", "#Technical"],
+    upvotes: 63,
+    comments: 9,
+    saved: false,
+  },
+  {
+    id: "p6",
+    author: "Simran Kaur",
+    username: "simran_k",
+    avatar: "https://i.pravatar.cc/150?img=47",
+    time: "2d ago",
+    company: "Accenture",
+    title: "Accenture ASE — Placement Update",
+    badge: "Full Time",
+    postType: "Placement Update",
+    content:
+      "Got the offer letter today! Package details and full timeline shared in comments. Grateful to this community for all the prep material.",
+    tags: ["#Accenture", "#ASE", "#PlacementUpdate"],
+    upvotes: 189,
+    comments: 38,
+    saved: false,
+  },
+  {
+    id: "p7",
+    author: "Rohit Sharma",
+    username: "rohit_codes",
+    avatar: "https://i.pravatar.cc/150?img=8",
+    time: "3d ago",
+    company: "Google",
+    title: "Resume Advice Before Applying to Google STEP",
+    badge: "Internship",
+    postType: "Resume Advice",
+    content:
+      "A few things that helped my resume get shortlisted: quantify impact in projects, keep it to one page, and lead with relevant coursework. Happy to review resumes for juniors this week.",
+    tags: ["#Google", "#ResumeAdvice", "#STEP"],
+    upvotes: 145,
+    comments: 46,
+    saved: true,
+  },
+];
+
+export const trending = [
+  { id: 1, title: "TCS Digital Hiring 2024", count: "152 posts" },
+  { id: 2, title: "Infosys System Engineer OA", count: "97 posts" },
+  { id: 3, title: "Amazon Internship Experience", count: "86 posts" },
+  { id: 4, title: "Wipro Elite Interview Process", count: "64 posts" },
+  { id: 5, title: "Accenture ASE Interview", count: "51 posts" },
+];
+
+export const happenings = [
+  {
+    id: 1,
+    title: "Deloitte is visiting LPU for placements",
+    time: "2h ago",
+    company: "Deloitte",
+    category: "Placement",
+  },
+  {
+    id: 2,
+    title: "Amazon campus drive registrations are open",
+    time: "5h ago",
+    company: "Amazon",
+    category: "Hiring",
+  },
+  {
+    id: 3,
+    title: "TCS Digital hiring extended deadline",
+    time: "1d ago",
+    company: "TCS",
+    category: "Hiring",
+  },
+  {
+    id: 4,
+    title: "Annual Tech Fest 'Ignite 2024' registrations open",
+    time: "1d ago",
+    company: "Campus",
+    category: "Event",
+  },
+  {
+    id: 5,
+    title: "Wipro pre-placement talk scheduled for Friday",
+    time: "2d ago",
+    company: "Wipro",
+    category: "Placement",
+  },
+  {
+    id: 6,
+    title: "Google STEP internship applications closing soon",
+    time: "2d ago",
+    company: "Google",
+    category: "Hiring",
+  },
+];
+
+export const marketplaceProducts = [
+  {
+    id: "m1",
+    title: "MacBook Air M1 (2020) 256GB",
+    price: "₹45,000",
+    seller: "Aman K.",
+    campus: "LPU, Punjab",
+    condition: "Like New",
+    category: "Electronics",
+    image:
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80",
+    time: "2h ago",
+  },
+  {
+    id: "m2",
+    title: "iPad Air 5th Gen 64GB Wi-Fi",
+    price: "₹38,000",
+    seller: "Neha S.",
+    campus: "LPU, Punjab",
+    condition: "Excellent",
+    category: "Electronics",
+    image:
+      "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=80",
+    time: "1d ago",
+  },
+  {
+    id: "m3",
+    title: "DSA Cracking the Coding Interview (Book)",
+    price: "₹500",
+    seller: "Rohit S.",
+    campus: "LPU, Punjab",
+    condition: "Good",
+    category: "Books",
+    image:
+      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80",
+    time: "3d ago",
+  },
+  {
+    id: "m4",
+    title: "Study Table with Chair",
+    price: "₹2,200",
+    seller: "Ishaan P.",
+    campus: "LPU, Punjab",
+    condition: "Used",
+    category: "Furniture",
+    image:
+      "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400&q=80",
+    time: "4d ago",
+  },
+  {
+    id: "m5",
+    title: "Hero Sprint Cycle",
+    price: "₹3,500",
+    seller: "Meera J.",
+    campus: "LPU, Punjab",
+    condition: "Good",
+    category: "Cycles",
+    image:
+      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400&q=80",
+    time: "5d ago",
+  },
+  {
+    id: "m6",
+    title: "Mechanical Keyboard — RGB",
+    price: "₹1,800",
+    seller: "Karan M.",
+    campus: "LPU, Punjab",
+    condition: "Like New",
+    category: "Accessories",
+    image:
+      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80",
+    time: "6d ago",
+  },
+];
+
+export const communities = [
+  {
+    id: "c1",
+    name: "Placement Prep",
+    members: "12.4k",
+    description: "Interview prep, mock tests and peer support for placements.",
+    category: "Careers",
+    joined: true,
+  },
+  {
+    id: "c2",
+    name: "LPU Developers",
+    members: "8.1k",
+    description: "Developers across campus building, shipping and sharing projects.",
+    category: "Tech",
+    joined: false,
+  },
+  {
+    id: "c3",
+    name: "Competitive Programming",
+    members: "5.6k",
+    description: "Daily problems, contest discussions and rating grinding.",
+    category: "Tech",
+    joined: false,
+  },
+  {
+    id: "c4",
+    name: "Web Development",
+    members: "6.9k",
+    description: "Frontend, backend and full-stack builders helping each other out.",
+    category: "Tech",
+    joined: true,
+  },
+  {
+    id: "c5",
+    name: "Java Developers",
+    members: "3.2k",
+    description: "Java, Spring Boot and backend engineering discussions.",
+    category: "Tech",
+    joined: false,
+  },
+  {
+    id: "c6",
+    name: "MERN Stack",
+    members: "4.5k",
+    description: "MongoDB, Express, React and Node — projects and roadmaps.",
+    category: "Tech",
+    joined: false,
+  },
+  {
+    id: "c7",
+    name: "Campus Events",
+    members: "9.8k",
+    description: "Fests, workshops, hackathons and everything happening on campus.",
+    category: "Campus",
+    joined: true,
+  },
+];
+
+export const myCommunities = communities.filter((c) => c.joined);
+
+export const chatConversations = [
+  {
+    id: "ch1",
+    name: "Placement Prep",
+    type: "group",
+    avatar: "🎯",
+    lastMessage: "Ravi: Anyone have the Amazon OA pattern?",
+    time: "2m",
+    unread: 3,
+  },
+  {
+    id: "ch2",
+    name: "LPU Developers",
+    type: "group",
+    avatar: "💻",
+    lastMessage: "Simran: Pushed the update to main",
+    time: "18m",
+    unread: 0,
+  },
+  {
+    id: "ch3",
+    name: "MERN Stack",
+    type: "group",
+    avatar: "🌿",
+    lastMessage: "You: Sounds good, let's pair tomorrow",
+    time: "1h",
+    unread: 0,
+  },
+  {
+    id: "ch4",
+    name: "Competitive Programming",
+    type: "group",
+    avatar: "🧠",
+    lastMessage: "Aman: Div2 contest tonight, who's in?",
+    time: "3h",
+    unread: 5,
+  },
+];
+
+export const dmConversations = [
+  {
+    id: "dm1",
+    name: "Ananya Singh",
+    avatar: "https://i.pravatar.cc/150?img=45",
+    lastMessage: "Thanks, that really helped!",
+    time: "5m",
+    unread: 2,
+    online: true,
+  },
+  {
+    id: "dm2",
+    name: "Karan Mehta",
+    avatar: "https://i.pravatar.cc/150?img=51",
+    lastMessage: "Sure, sending the resources now",
+    time: "1h",
+    unread: 0,
+    online: true,
+  },
+  {
+    id: "dm3",
+    name: "Priya Nair",
+    avatar: "https://i.pravatar.cc/150?img=25",
+    lastMessage: "See you at the workshop!",
+    time: "1d",
+    unread: 0,
+    online: false,
+  },
+  {
+    id: "dm4",
+    name: "Devansh Gupta",
+    avatar: "https://i.pravatar.cc/150?img=14",
+    lastMessage: "Got it, will check the notes",
+    time: "2d",
+    unread: 0,
+    online: false,
+  },
+];
+
+export const sampleMessages = [
+  { id: 1, from: "them", text: "Hey! Saw your TCS post, congrats 🎉", time: "10:02 AM" },
+  { id: 2, from: "me", text: "Thank you! It was a long process but worth it.", time: "10:03 AM" },
+  { id: 3, from: "them", text: "Any tips for the aptitude round?", time: "10:04 AM" },
+  { id: 4, from: "me", text: "Practice quant + logical daily, timing matters more than difficulty.", time: "10:06 AM" },
+  { id: 5, from: "them", text: "Thanks, that really helped!", time: "10:07 AM" },
+];
