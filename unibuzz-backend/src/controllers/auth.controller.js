@@ -76,14 +76,15 @@ export const register = asyncHandler(async (req, res) => {
 // @route POST /api/auth/login
 // @access Public
 export const login = asyncHandler(async (req, res) => {
-  const { identifier, password } = req.body;
+  const { identifier, email, password } = req.body;
+  const rawIdentifier = identifier ?? email;
 
-  if (typeof identifier !== "string" || !identifier.trim() || typeof password !== "string" || !password) {
+  if (typeof rawIdentifier !== "string" || !rawIdentifier.trim() || typeof password !== "string" || !password) {
     res.status(400);
     throw new Error("Email or college registration number and password are required");
   }
 
-  const identityQuery = getLoginIdentityQuery(identifier);
+  const identityQuery = getLoginIdentityQuery(rawIdentifier);
   const user = await User.findOne(identityQuery).select("+password +tokenVersion");
 
   if (!user || !(await user.comparePassword(password))) {

@@ -121,6 +121,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
   if (typeof product.description === "string") product.description = product.description.trim();
 
   await product.save();
+  await product.populate("seller", "name username avatar campus");
   res.json({ success: true, data: product });
 });
 

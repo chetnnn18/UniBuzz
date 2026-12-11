@@ -2,19 +2,16 @@ services:
   - type: web
     name: unibuzz-backend
     runtime: docker
-    rootDir: unibuzz-backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: "10000"
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
         sync: false
       - key: JWT_EXPIRES_IN
-        value: 30d
+        value: 7d
       - key: CLIENT_URL
-        value: https://unibuzzlpu.vercel.app
+        sync: false

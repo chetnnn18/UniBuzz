@@ -7,6 +7,7 @@ import {
   getLoginIdentityQuery,
   normalizeEmail,
 } from "../src/utils/validators.js";
+import { validateMongoUri } from "../src/config/env.js";
 
 test("email validation trims and normalizes addresses while rejecting malformed input", () => {
   assert.equal(normalizeEmail("  Student+LPU@Example.EDU  "), "student+lpu@example.edu");
@@ -38,4 +39,14 @@ test("login identifiers resolve to normalized email, registration number, or leg
   assert.deepEqual(getLoginIdentityQuery(" 0012345678 "), { collegeRegistrationNumber: "0012345678" });
   assert.deepEqual(getLoginIdentityQuery(" Uni_Buzz.1 "), { username: "uni_buzz.1" });
   assert.equal(getLoginIdentityQuery("   "), null);
+});
+
+test("validateMongoUri accepts valid Atlas URIs and rejects unencoded or invalid host URIs", () => {
+  assert.equal(
+    validateMongoUri("mongodb+srv://user:p%40ss@cluster0.abcde.mongodb.net/unibuzz?retryWrites=true&w=majority"),
+    "mongodb+srv://user:p%40ss@cluster0.abcde.mongodb.net/unibuzz?retryWrites=true&w=majority"
+  );
+  assert.throws(() => validateMongoUri(""), /not configured/i);
+  assert.throws(() => validateMongoUri("https://example.com/db"), /mongodb/i);
+  assert.throws(() => validateMongoUri("mongodb+srv://user:pass@$0903/unibuzz"), /invalid cluster hostname|malformed/i);
 });

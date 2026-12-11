@@ -1,4 +1,5 @@
 import express from "express";
+import path from "node:path";
 import cors from "cors";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
@@ -33,12 +34,11 @@ app.use((req, res, next) => {
 });
 
 // --- Core middleware ---
-const allowedOrigins = getAllowedOrigins();
-
 app.use(
   cors({
     origin(origin, callback) {
       // allow no-origin requests (curl, mobile apps, server-to-server)
+      const allowedOrigins = getAllowedOrigins();
       if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
       callback(new Error(`CORS blocked for origin: ${origin}`));
     },
@@ -97,6 +97,25 @@ app.use("/api/happenings", happeningRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/search", searchRoutes);
 app.use("/api/users", userRoutes);
+
+if (process.env.FRONTEND_DIST_DIR) {
+  app.use(express.static(process.env.FRONTEND_DIST_DIR));
+  app.use((req, res, next) => {
+    if (
+      req.method !== "GET"
+      || req.path === "/api"
+      || req.path.startsWith("/api/")
+      || req.path === "/socket.io"
+      || req.path.startsWith("/socket.io/")
+    ) {
+      return next();
+    }
+
+    res.sendFile(path.join(process.env.FRONTEND_DIST_DIR, "index.html"), (err) => {
+      if (err) next(err);
+    });
+  });
+}
 
 // --- 404 + error handling (must be last) ---
 app.use(notFound);

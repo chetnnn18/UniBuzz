@@ -1,5 +1,5 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
-const API_BASE_URL = (configuredApiUrl || (import.meta.env.PROD ? "" : "http://localhost:5000/api")).replace(/\/$/, "");
+const API_BASE_URL = (configuredApiUrl || (import.meta.env.PROD ? "/api" : "http://localhost:5000/api")).replace(/\/$/, "");
 const TOKEN_STORAGE_KEY = "unibuzz_session_token";
 
 export function getAuthToken() {
@@ -34,12 +34,19 @@ function requireApiUrl() {
   }
   let apiUrl;
   try {
-    apiUrl = new URL(API_BASE_URL);
+    apiUrl = new URL(API_BASE_URL, window.location.origin);
   } catch {
-    throw new Error("VITE_API_URL must be an absolute backend API URL.");
+    throw new Error("VITE_API_URL must be a relative path or absolute backend API URL.");
   }
-  if (import.meta.env.PROD && ["localhost", "127.0.0.1", "::1", "0.0.0.0"].includes(apiUrl.hostname)) {
+  if (
+    import.meta.env.PROD
+    && !API_BASE_URL.startsWith("/")
+    && ["localhost", "127.0.0.1", "::1", "0.0.0.0"].includes(apiUrl.hostname)
+  ) {
     throw new Error("Production VITE_API_URL cannot point to a local machine.");
+  }
+  if (apiUrl.pathname === "/" || apiUrl.pathname === "") {
+    return `${apiUrl.origin}/api`;
   }
   return API_BASE_URL;
 }

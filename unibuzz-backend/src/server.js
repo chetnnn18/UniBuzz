@@ -5,23 +5,27 @@ import mongoose from "mongoose";
 
 import app from "./app.js";
 import connectDB from "./config/db.js";
+import { validateEnv } from "./config/env.js";
 import initChatSocket from "./sockets/chatSocket.js";
 import { getAllowedOrigins } from "./config/origins.js";
 
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
 async function start() {
-  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
-    throw new Error("JWT_SECRET must contain at least 32 characters");
-  }
+  validateEnv();
   await connectDB();
 
   const httpServer = createServer(app);
 
-  const allowedOrigins = getAllowedOrigins();
-
   const io = new Server(httpServer, {
-    cors: { origin: allowedOrigins, credentials: true },
+    cors: {
+      origin(origin, callback) {
+        const allowedOrigins = getAllowedOrigins();
+        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+        callback(new Error(`CORS blocked for origin: ${origin}`));
+      },
+      credentials: true,
+    },
   });
 
   initChatSocket(io);
@@ -29,12 +33,17 @@ async function start() {
   // Let REST controllers (e.g. sendMessage) emit through the same io instance
   app.set("io", io);
 
-  httpServer.listen(PORT, "0.0.0.0", () => {
-    console.log(`UniBuzz API running on port ${PORT} (${process.env.NODE_ENV || "development"})`);
+  await new Promise((resolve, reject) => {
+    httpServer.once("error", reject);
+    httpServer.listen(PORT, "0.0.0.0", () => {
+      httpServer.off("error", reject);
+      console.log(`UniBuzz API running on http://0.0.0.0:${PORT} (${process.env.NODE_ENV || "development"})`);
+      resolve();
+    });
   });
 
   let shuttingDown = false;
-  const shutdown = (signal) => {
+  const shutdown = (signal, exitCode = 0) => {
     if (shuttingDown) return;
     shuttingDown = true;
     console.log(`Received ${signal}; shutting down UniBuzz gracefully...`);
@@ -45,23 +54,24 @@ async function start() {
             await mongoose.disconnect();
           }
         } finally {
-          process.exit(0);
+          process.exit(exitCode);
         }
       });
     });
-    setTimeout(() => process.exit(1), 10000).unref();
+    setTimeout(() => process.exit(exitCode || 1), 10000).unref();
   };
 
-  process.on("SIGINT", () => shutdown("SIGINT"));
-  process.on("SIGTERM", () => shutdown("SIGTERM"));
+  process.on("SIGINT", () => shutdown("SIGINT", 0));
+  process.on("SIGTERM", () => shutdown("SIGTERM", 0));
 
-  process.on("unhandledRejection", () => {
-    console.error("Unhandled backend rejection; shutting down the server.");
-    httpServer.close(() => process.exit(1));
+  process.on("unhandledRejection", (reason) => {
+    console.error(`Unhandled backend rejection (${reason?.name || "Error"}); shutting down the server.`);
+    shutdown("unhandledRejection", 1);
   });
 }
 
 start().catch((err) => {
-  console.error(`UniBuzz startup failed (${err.name || "Error"}). Configure MONGO_URI and JWT_SECRET.`);
-  process.exitCode = 1;
+  const safeMessage = err?.message ? err.message.replace(/\/\/[^@]+@/g, "//***:***@") : "Startup error";
+  console.error(`UniBuzz startup failed (${err?.name || "Error"}): ${safeMessage}`);
+  process.exit(1);
 });

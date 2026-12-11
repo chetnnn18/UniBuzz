@@ -96,13 +96,19 @@ test("protected routes reject missing, invalid, and expired JWTs", async () => {
   });
 });
 
-test("production CORS config allows Vercel frontend origin", () => {
+test("production CORS config allows Vercel frontend origin and normalizes trailing slashes", () => {
   const prev = process.env.NODE_ENV;
+  const prevClientUrl = process.env.CLIENT_URL;
   process.env.NODE_ENV = "production";
+  process.env.CLIENT_URL = "https://unibuzz-frontend.onrender.com/";
   try {
-    assert.ok(getAllowedOrigins().includes("https://unibuzzlpu.vercel.app"));
+    const origins = getAllowedOrigins();
+    assert.ok(origins.includes("https://unibuzzlpu.vercel.app"));
+    assert.ok(origins.includes("https://unibuzz-frontend.onrender.com"));
   } finally {
     process.env.NODE_ENV = prev;
+    if (prevClientUrl === undefined) delete process.env.CLIENT_URL;
+    else process.env.CLIENT_URL = prevClientUrl;
   }
 });
 

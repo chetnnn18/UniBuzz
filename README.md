@@ -65,4 +65,8 @@ Backend runtime: `NODE_ENV`, `PORT`, `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`
 
 
 Frontend: `VITE_API_URL`. Seed-only backend variables: `SEED_DEMO_PASSWORD`, `ALLOW_DESTRUCTIVE_SEED`.
+
+## Deploy the combined app on Render with Docker
+
+Create or sync a Render Blueprint from `render.yaml`. One Docker image builds the frontend and backend, and the backend serves the frontend on the same origin. Set `MONGO_URI`, `JWT_SECRET`, and `CLIENT_URL` in Render. Set `CLIENT_URL` to the service's exact public origin; append `http://localhost:5173`, separated by a comma, if local Vite development also needs to call the production backend.
 The `.env` files are ignored by Git. Never put MongoDB credentials or JWT secrets in frontend variables; Vite variables are shipped to the browser.
